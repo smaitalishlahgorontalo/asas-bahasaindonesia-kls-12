@@ -1,0 +1,1968 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT ASAS Ganjil 2026/2027 - SMA Islam Terpadu Al Ishlah</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            islamic: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar untuk kenyamanan membaca bacaan panjang */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-islamic-600 selection:text-white min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- LOADING OVERLAY GLOBAL                                                -->
+  <!-- ===================================================================== -->
+  <div id="loadingOverlay" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex-col items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full text-center border border-slate-100">
+      <div class="relative w-16 h-16 mx-auto mb-5">
+        <div class="absolute inset-0 rounded-full border-4 border-islamic-100"></div>
+        <div class="absolute inset-0 rounded-full border-4 border-islamic-600 border-t-transparent animate-spin"></div>
+      </div>
+      <h3 id="loadingTitle" class="font-display font-bold text-lg text-slate-900">Memuat Data Ujian...</h3>
+      <p id="loadingSubtitle" class="text-sm text-slate-500 mt-1.5">Menghubungkan ke server SMA Islam Terpadu Al ishlah</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DIALOG KUSTOM (KONFIRMASI, ANTI-CURANG, ERROR)                  -->
+  <!-- ===================================================================== -->
+  <div id="customModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 transform transition-all">
+      <div id="modalHeaderBg" class="px-6 pt-6 pb-4 flex items-start gap-4">
+        <div id="modalIconContainer" class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-amber-100 text-amber-600">
+          <!-- Icon injected via JS -->
+        </div>
+        <div>
+          <h3 id="modalTitle" class="font-display font-bold text-lg text-slate-900">Konfirmasi</h3>
+          <p id="modalMessage" class="text-sm text-slate-600 mt-1 leading-relaxed">Pesan modal.</p>
+        </div>
+      </div>
+      <div id="modalExtraContent" class="px-6 pb-2 hidden"></div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200/70 transition">
+          Batal
+        </button>
+        <button id="modalConfirmBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-islamic-600 hover:bg-islamic-700 shadow-sm transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: HALAMAN LOGIN PESERTA                                         -->
+  <!-- ===================================================================== -->
+  <section id="loginView" class="flex-1 flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-islamic-900 via-islamic-800 to-slate-900 relative overflow-hidden">
+    <!-- Dekorasi latar belakang -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-islamic-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/20 relative z-10">
+      <!-- Header Identitas Sekolah -->
+      <div class="bg-gradient-to-r from-islamic-800 to-islamic-700 px-6 py-7 text-center text-white relative">
+        <div class="w-20 h-20 mx-auto mb-3 bg-white rounded-2xl p-2 shadow-lg flex items-center justify-center overflow-hidden">
+          <img
+            src="https://iili.io/Ce8iqts.png"
+            alt="Logo SMA Islam Terpadu Al ishlah"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Fallback Logo jika gambar gagal dimuat -->
+          <div class="hidden w-full h-full items-center justify-center bg-islamic-50 text-islamic-700 font-display font-extrabold text-xl rounded-xl">
+            AL-ISHLAH
+          </div>
+        </div>
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-islamic-100 text-xs font-semibold tracking-wide uppercase mb-1.5">
+          Computer-Based Test (CBT)
+        </span>
+        <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">
+          SMA Islam Terpadu Al ishlah
+        </h1>
+        <p class="text-islamic-100 text-xs sm:text-sm mt-1">
+          Asesmen Sumatif Akhir Semester (ASAS) Ganjil 2026/2027
+        </p>
+      </div>
+
+      <!-- Informasi Paket Ujian -->
+      <div class="px-6 pt-5">
+        <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-center">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Kelas / Fase</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">Kelas XII / Fase F</p>
+          </div>
+          <div class="border-x border-slate-200">
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Jumlah Soal</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">25 Butir Soal</p>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Alokasi Waktu</p>
+            <p class="text-xs sm:text-sm font-bold text-islamic-700 mt-0.5">120 Menit</p>
+          </div>
+        </div>
+
+        <!-- Status Koneksi Server -->
+        <div id="serverStatusBanner" class="mt-3 px-3.5 py-2 rounded-xl bg-islamic-50 border border-islamic-200 flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2 text-islamic-800 font-medium">
+            <span id="statusDot" class="w-2 h-2 rounded-full bg-islamic-500 animate-pulse"></span>
+            <span id="statusText">Menyinkronkan data peserta...</span>
+          </div>
+          <button type="button" onclick="fetchInitialData()" class="text-islamic-700 font-semibold hover:underline">
+            Muat Ulang
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Login -->
+      <form id="loginForm" class="p-6 space-y-4">
+        <!-- Pencarian & Pilih Nama Siswa -->
+        <div>
+          <label for="studentSearchInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            1. Cari & Pilih Nama Peserta Didik
+          </label>
+          <div class="relative mb-2">
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="studentSearchInput"
+              placeholder="Ketik nama Anda untuk menyaring daftar..."
+              autocomplete="off"
+              class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-islamic-500 focus:bg-white transition"
+            />
+          </div>
+          <select
+            id="studentSelect"
+            required
+            class="w-full px-3.5 py-3 text-sm font-medium bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-islamic-500 text-slate-800"
+          >
+            <option value="">-- Pilih Nama Siswa --</option>
+          </select>
+          <p id="studentCountHelper" class="text-[11px] text-slate-400 mt-1">Menampilkan daftar peserta ujian terdaftar.</p>
+        </div>
+
+        <!-- Pilih Mata Pelajaran -->
+        <div>
+          <label for="subjectSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            2. Mata Pelajaran
+          </label>
+          <select
+            id="subjectSelect"
+            required
+            class="w-full px-3.5 py-3 text-sm font-medium bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-islamic-500 text-slate-800"
+          >
+            <option value="Bahasa Indonesia">Bahasa Indonesia (Kelas XII / Fase F)</option>
+          </select>
+        </div>
+
+        <!-- Peringatan Tata Tertib Singkat -->
+        <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-900 space-y-1">
+          <p class="font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            Tata Tertib Ujian Daring:
+          </p>
+          <ul class="list-disc list-inside text-[11px] text-amber-800 space-y-0.5 pl-1">
+            <li>Dilarang berpindah tab atau membuka aplikasi lain selama ujian berlangsung.</li>
+            <li>Setiap pelanggaran perpindahan tab tercatat otomatis oleh sistem.</li>
+            <li>Peserta hanya dapat mengerjakan 1 (satu) kali untuk mata pelajaran yang sama.</li>
+          </ul>
+        </div>
+
+        <button
+          type="submit"
+          id="startExamBtn"
+          class="w-full py-3.5 px-6 rounded-xl bg-islamic-600 hover:bg-islamic-700 active:scale-[0.99] text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-islamic-600/25 transition flex items-center justify-center gap-2"
+        >
+          <span>Mulai Ujian Sekarang</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: RUANG UJIAN CBT                                               -->
+  <!-- ===================================================================== -->
+  <section id="examView" class="hidden flex-1 flex-col min-h-screen">
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 glass-header border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+        <!-- Logo & Identitas Mapel -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-islamic-50 border border-islamic-200 p-1.5 flex items-center justify-center shrink-0">
+            <img
+              src="https://iili.io/Ce8iqts.png"
+              alt="Logo Sekolah"
+              class="w-full h-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden w-full h-full items-center justify-center text-islamic-700 font-display font-extrabold text-[10px]">
+              AL-ISHLAH
+            </div>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-display font-bold text-sm sm:text-base text-slate-900 truncate">
+              SMA Islam Terpadu Al ishlah
+            </h2>
+            <div class="flex items-center gap-2 text-xs text-slate-500 truncate">
+              <span id="headerSubjectBadge" class="font-semibold text-islamic-700">Bahasa Indonesia</span>
+              <span>•</span>
+              <span id="headerStudentName" class="truncate font-medium text-slate-700">Nama Siswa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer & Tombol Navigasi Mobile -->
+        <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
+          <!-- Indikator Pelanggaran Tab (muncul jika > 0) -->
+          <div id="tabViolationBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold" title="Jumlah perpindahan tab terdeteksi">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <span id="tabViolationCountText">0x Pindah Tab</span>
+          </div>
+
+          <!-- Countdown Timer -->
+          <div id="timerBox" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 text-white shadow-sm">
+            <svg class="w-4 h-4 text-gold-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div class="text-right">
+              <p class="text-[9px] uppercase tracking-wider text-slate-400 leading-none hidden sm:block">Sisa Waktu</p>
+              <p id="timerDisplay" class="font-mono font-bold text-sm sm:text-base tracking-wider leading-tight">02:00:00</p>
+            </div>
+          </div>
+
+          <!-- Tombol Buka Drawer Navigasi Soal (Mobile) -->
+          <button
+            type="button"
+            onclick="toggleMobileNav()"
+            class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition relative"
+            aria-label="Daftar Nomor Soal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span id="mobileAnsweredDot" class="absolute -top-1 -right-1 px-1.5 py-0.5 text-[10px] font-bold bg-islamic-600 text-white rounded-full">0/25</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Kolom Kiri: Area Soal & Jawaban (8 Kolom di Desktop) -->
+      <div class="lg:col-span-8 space-y-5">
+        <!-- Card Soal -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+          <!-- Bar Info Nomor & Tipe Soal -->
+          <div class="px-5 sm:px-7 py-4 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3.5 py-1 rounded-lg bg-islamic-600 text-white font-display font-bold text-sm">
+                Soal No. <span id="currentQuestionNumber">1</span>
+              </span>
+              <span id="questionTypeBadge" class="px-3 py-1 rounded-lg bg-slate-200/80 text-slate-700 text-xs font-semibold">
+                Pilihan Ganda
+              </span>
+            </div>
+            <!-- Kontrol Ukuran Huruf -->
+            <div class="flex items-center gap-1 text-xs text-slate-500">
+              <span class="mr-1 hidden sm:inline">Ukuran Teks:</span>
+              <button type="button" onclick="setFontSize('sm')" class="px-2 py-1 rounded hover:bg-slate-200 font-medium">A-</button>
+              <button type="button" onclick="setFontSize('base')" class="px-2 py-1 rounded hover:bg-slate-200 font-bold">A</button>
+              <button type="button" onclick="setFontSize('lg')" class="px-2 py-1 rounded hover:bg-slate-200 font-extrabold">A+</button>
+            </div>
+          </div>
+
+          <!-- Konten Stimulus / Teks Bacaan (jika ada) -->
+          <div id="stimulusContainer" class="hidden px-5 sm:px-7 pt-5">
+            <div class="p-4 sm:p-5 rounded-xl bg-amber-50/60 border border-amber-200/80 text-slate-800 leading-relaxed space-y-3">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 border-b border-amber-200/70 pb-2">
+                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span id="stimulusTitle">Teks Bacaan</span>
+              </div>
+              <div id="stimulusBody" class="text-sm sm:text-base text-justify space-y-3 font-normal text-slate-800"></div>
+            </div>
+          </div>
+
+          <!-- Pertanyaan Utama -->
+          <div class="p-5 sm:p-7">
+            <div id="questionText" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed mb-6">
+              <!-- Teks pertanyaan dirender di sini -->
+            </div>
+
+            <!-- Area Opsi Jawaban (Dinamis sesuai tipe soal) -->
+            <div id="answerOptionsContainer" class="space-y-3">
+              <!-- Opsi dirender di sini -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bar Navigasi Bawah Soal (Sebelumnya, Ragu-ragu, Selanjutnya) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            id="prevBtn"
+            onclick="navigateQuestion(-1)"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed font-semibold text-sm flex items-center gap-2 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <!-- Tombol Ragu-ragu -->
+          <button
+            type="button"
+            id="doubtBtn"
+            onclick="toggleDoubt()"
+            class="px-4 py-2.5 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 font-bold text-sm flex items-center gap-2 transition"
+          >
+            <span id="doubtCheckboxIcon" class="w-4 h-4 rounded border border-amber-600 flex items-center justify-center bg-white"></span>
+            <span>Ragu-ragu</span>
+          </button>
+
+          <button
+            type="button"
+            id="nextBtn"
+            onclick="navigateQuestion(1)"
+            class="px-5 py-2.5 rounded-xl bg-islamic-600 hover:bg-islamic-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition"
+          >
+            <span>Selanjutnya</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Panel Navigasi Nomor Soal (4 Kolom di Desktop, Drawer di Mobile) -->
+      <aside id="navigationDrawer" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs hidden lg:block lg:static lg:bg-transparent lg:backdrop-blur-none lg:col-span-4">
+        <div class="bg-white h-full max-w-xs ml-auto lg:max-w-none lg:h-auto lg:rounded-2xl shadow-xl lg:shadow-sm border-l lg:border border-slate-200/90 p-5 flex flex-col justify-between lg:sticky lg:top-24">
+          <div>
+            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
+              <div>
+                <h3 class="font-display font-bold text-base text-slate-900">Navigasi Nomor Soal</h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Terjawab: <strong id="progressSummaryText" class="text-islamic-700">0 dari 25</strong>
+                </p>
+              </div>
+              <button type="button" onclick="toggleMobileNav()" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Grid Nomor Soal -->
+            <div id="questionGrid" class="grid grid-cols-5 gap-2 max-h-[52vh] overflow-y-auto pr-1">
+              <!-- Tombol nomor 1 - 25 dirender di sini -->
+            </div>
+
+            <!-- Legenda Warna -->
+            <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-[11px] font-medium text-slate-600">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block shrink-0"></span>
+                <span>Terjawab</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block shrink-0"></span>
+                <span>Ragu-ragu</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block shrink-0"></span>
+                <span>Kosong</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Kumpulkan Ujian -->
+          <div class="mt-6 pt-4 border-t border-slate-200">
+            <button
+              type="button"
+              onclick="confirmSubmitExam()"
+              class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-display font-bold text-sm shadow-md shadow-rose-600/20 transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Kumpulkan Ujian</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: BUKTI PENGUMPULAN UJIAN (TANPA MENAMPILKAN SKOR KE SISWA)      -->
+  <!-- ===================================================================== -->
+  <section id="receiptView" class="hidden flex-1 items-center justify-center p-4 sm:p-6 bg-slate-100">
+    <div class="max-w-lg w-full bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="bg-islamic-700 px-6 py-8 text-center text-white">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/15 flex items-center justify-center">
+          <svg class="w-9 h-9 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2 class="font-display font-extrabold text-2xl">Ujian Berhasil Dikumpulkan</h2>
+        <p class="text-islamic-100 text-sm mt-1">
+          Jawaban Anda telah tersimpan secara aman di server sekolah.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-sm">
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Satuan Pendidikan</span>
+            <span class="font-bold text-slate-900 text-right">SMA Islam Terpadu Al ishlah</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Asesmen</span>
+            <span class="font-semibold text-slate-800 text-right">ASAS Ganjil 2026/2027</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Nama Peserta</span>
+            <span id="receiptStudentName" class="font-bold text-islamic-800 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Mata Pelajaran</span>
+            <span id="receiptSubject" class="font-semibold text-slate-800 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Waktu Selesai</span>
+            <span id="receiptTimestamp" class="font-mono text-xs font-semibold text-slate-700 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-slate-500">Durasi Pengerjaan</span>
+            <span id="receiptDuration" class="font-semibold text-slate-800 text-right">-</span>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-relaxed text-center">
+          Terima kasih telah mengerjakan ujian dengan jujur dan penuh tanggung jawab. Silakan menutup halaman ini atau keluar dari ruang ujian dengan tertib.
+        </div>
+
+        <button
+          type="button"
+          onclick="returnToLogin()"
+          class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm transition"
+        >
+          Kembali ke Halaman Awal
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT UTAMA APLIKASI CBT                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * KONFIGURASI BACKEND GOOGLE APPS SCRIPT (GAS)
+     * Ganti konstanta di bawah ini dengan URL Web App Google Apps Script Anda.
+     */
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbx2kYFjTkcYd6yTYTSC3RoE-dndVFZra_oHxcZ3H4jPraOZdtvnqYo4E3c_tOr2UVrd/exec";
+
+    const EXAM_CONFIG = {
+      schoolName: "SMA Islam Terpadu Al ishlah",
+      examTitle: "Asesmen Sumatif Akhir Semester (ASAS) Ganjil 2026/2027",
+      classPhase: "Kelas XII / Fase F",
+      defaultSubject: "Bahasa Indonesia",
+      durationMinutes: 120,
+      storagePrefix: "CBT_ALISHLAH_XII_2627_"
+    };
+
+    /**
+     * BANK STIMULUS BACAAN (SESUAI FILE SOAL KELAS XII TERLAMPIR)
+     */
+    const STIMULI = {
+      simulasi1: {
+        title: "Cermatilah kutipan pengumuman lowongan kerja berikut untuk menjawab soal nomor 1 - 4! (Simulasi 1)",
+        paragraphs: [
+          "PT AMANAH SYARIAH FINTECH INDONESIA",
+          "Membuka kesempatan berkarier bagi lulusan terbaik untuk posisi: Analis Kepatuhan Syariah (Sharia Compliance Officer)",
+          "Kualifikasi Utama: 1. Sarjana (S-1) Hukum Ekonomi Syariah atau Akuntansi Syariah (IPK minimal 3,25); 2. Memiliki integritas tinggi, menjunjung prinsip kejujuran (sidq) dan amanah dalam pengelolaan data nasabah; 3. Mampu menyusun laporan audit syariah secara analitis dan komunikatif; 4. Bersedia ditempatkan di kantor pusat Jakarta Selatan.",
+          "Kirimkan surat lamaran beserta portofolio paling lambat 14 Desember 2026 ke alamat: Yth. Kepala Divisi Sumber Daya Insani PT Amanah Syariah Fintech Indonesia, Jalan Jenderal Sudirman Kav. 45, Jakarta Selatan 12930. (Sumber: Harian Republika, 28 November 2026)"
+        ]
+      },
+      simulasi2: {
+        title: "Bacalah penggalan bagian isi surat lamaran pekerjaan berikut dengan saksama untuk menjawab soal nomor 5 - 8! (Simulasi 2)",
+        paragraphs: [
+          "(1) Adapun identitas diri saya adalah sebagai berikut:",
+          "(2) nama : Ahmad Fauzan Al-Ghazali, S.E.",
+          "(3) tempat, tanggal lahir : Gorontalo, 17 Agustus 2001",
+          "(4) pendidikan terakhir : S-1 Ekonomi Syariah Universitas Islam Negeri Sultan Amai",
+          "(5) alamat : Jalan Prof. Dr. H. Aloei Saboe Nomor 112, Kota Gorontalo",
+          "(6) nomor telepon : 0812-3456-7890",
+          "(7) Sebagai bahan pertimbangan Bapak/Ibu, bersama ini saya lampirkan berkas-berkas sebagai berikut:",
+          "(8) 1. daftar riwayat hidup;",
+          "(9) 2. fotokopi ijazah S-1 dan transkrip nilai yang telah dilegalisasi;",
+          "(10) 3. fotokopi sertifikat kompetensi dasar keuangan syariah;",
+          "(11) 4. pasfoto berwarna ukuran 4 x 6 cm sebanyak dua lembar."
+        ]
+      },
+      simulasi3: {
+        title: "Cermatilah kutipan surat lamaran pekerjaan berdasarkan inisiatif sendiri berikut untuk menjawab soal nomor 9 - 12! (Simulasi 3)",
+        paragraphs: [
+          "Bandung, 12 November 2026 | Hal : Lamaran Pekerjaan | Lampiran : Satu berkas",
+          "Yth. Direktur Utama Rumah Sakit Islam Al-Ihsan, Jalan Kiastramanggala, Baleendah, Kabupaten Bandung",
+          "Assalamualaikum warahmatullahi wabarakatuh, Dengan hormat,",
+          "Sebagai lulusan Program Studi Ilmu Gizi yang memiliki kepedulian mendalam terhadap standar pelayanan pangan halal dan bergizi seimbang (halalan tayyiban) bagi pasien, saya mengajukan lamaran pekerjaan untuk mengisi posisi Ahli Gizi Klinis di Rumah Sakit Islam Al-Ihsan. Selama menempuh studi dan praktik kerja lapangan, saya terbiasa merancang menu diet pasien berbasis audit kehalalan bahan baku serta edukasi nutrisi preventif."
+        ]
+      },
+      simulasi4: {
+        title: "Bacalah dua kutipan paragraf kualifikasi diri pelamar berikut untuk menjawab soal nomor 13 - 15! (Simulasi 4)",
+        paragraphs: [
+          "Teks A: Saya adalah lulusan terbaik dari Fakultas Tarbiyah dan Ilmu Keguruan dengan nilai yang sangat memuaskan sekali. Saya sangat menguasai berbagai metode pembelajaran digital dan saya pasti mampu meningkatkan prestasi siswa di sekolah Bapak/Ibu dalam waktu singkat jika saya diterima mengajar.",
+          "Teks B: Sebagai lulusan Pendidikan Bahasa Indonesia dengan indeks prestasi kumulatif 3,86, saya berpengalaman mengembangkan modul ajar interaktif berbasis literasi kritis selama program asistensi mengajar. Berlandaskan semangat khairunnas anfa'uhum linnas (sebaik-baik manusia adalah yang paling bermanfaat bagi sesamanya), saya berkomitmen mengabdikan kompetensi pedagogis untuk mendampingi peserta didik meraih prestasi akademik dan keluhuran akhlak."
+        ]
+      },
+      simulasi6: {
+        title: "Cermatilah draf surat lamaran pekerjaan yang masih mengandung sejumlah kesalahan berikut untuk menjawab soal nomor 16 - 18! (Simulasi 6)",
+        paragraphs: [
+          "Yogyakarta, 20-11-2026 | Lamp. : 5 lembar | Hal : Permohonan Pekerjaan",
+          "Kepada Yth. Bapak Pimpinan HRD PT. BMT Sejahtera Umat, Jl. Kaliurang Km. 8, Sleman, D.I. Yogyakarta",
+          "Dengan Hormat, Sehubungan dengan informasi yang saya peroleh dari website resmi PT. BMT Sejahtera Umat tertanggal 15 November 2026 tentang lowongan posisi Staf Pembiayaan Mikro Syariah, maka dengan ini saya mengajukan lamaran pekerjaan untuk mengisi posisi tersebut.",
+          "Adapun kualifikasi yang saya miliki adalah lulusan D-III Perbankan Syariah dengan pengalaman magang selama enam bulan di koperasi syariah. Saya menjunjung tinggi prinsip kehati-hatian, kejujuran (sidq), dan tanggung jawab dalam melayani nasabah usaha mikro. Demikian surat lamaran ini saya buat. Atas perhatiannya, saya ucapkan terima kasih. Hormat Saya, Rizki Ramadhan, A.Md.Ak."
+        ]
+      },
+      simulasi7: {
+        title: "Cermatilah ilustrasi situasi berikut untuk menjawab soal nomor 19 - 20! (Simulasi 7)",
+        paragraphs: [
+          "Sebuah lembaga filantropi Islam terkemuka membuka lowongan posisi Koordinator Program Pemberdayaan Ekonomi Zakat. Dalam pengumumannya, lembaga tersebut mensyaratkan pelamar mengirimkan surat lamaran melalui pos-el (surel) resmi dengan subjek tertentu, melampirkan portofolio proyek pemberdayaan masyarakat, serta tidak melakukan tindak suap atau titip berkas melalui jalur orang dalam (nepotisme).",
+          "Aisyah, seorang lulusan S-1 Pengembangan Masyarakat Islam, memiliki paman yang menjabat sebagai salah satu manajer di lembaga tersebut. Pamannya menawarkan diri untuk memasukkan berkas Aisyah langsung ke meja tim seleksi tanpa mengikuti prosedur pengiriman surel agar Aisyah langsung lolos ke tahap wawancara. Namun, Aisyah menolak tawaran pamannya secara santun dan tetap mengirimkan surat lamaran melalui prosedur resmi sesuai tenggat waktu."
+        ]
+      }
+    };
+
+    /**
+     * BANK SOAL LENGKAP KELAS XII (25 BUTIR SOAL DARI FILE TERLAMPIR)
+     */
+    const QUESTION_BANK = [
+      // ==================== NOMOR 1 - 4 (SIMULASI 1 - PG) ====================
+      {
+        id: 1,
+        type: "pg",
+        stimulusId: "simulasi1",
+        question: "Berdasarkan ilustrasi lowongan kerja tersebut, penulisan alinea pembuka surat lamaran pekerjaan yang paling tepat sesuai kaidah kebahasaan dan sistematika surat resmi adalah ....",
+        options: [
+          { key: "A", text: "Sehubungan dengan iklan lowongan pekerjaan yang dimuat di harian Republika, 28 November 2026, dengan ini saya mengajukan lamaran pekerjaan sebagai Analis Kepatuhan Syariah di perusahaan yang Bapak/Ibu pimpin." },
+          { key: "B", text: "Sehubungan dengan iklan yang saya baca di koran Republika, 28 November 2026, dengan kerendahan hati saya mengajukan lamaran kerja untuk jabatan Analis Kepatuhan Syariah." },
+          { key: "C", text: "Berdasarkan surat ini saya beritahukan kepada Bapak/Ibu bahwa saya tertarik melamar pekerjaan pada posisi Analis Kepatuhan Syariah sesuai iklan di Republika tanggal 28 November 2026. Saya sangat ingin bergambung di perusahaan PT Amanah Syariah Fintech Indonesia." },
+          { key: "D", text: "Menindaklanjuti pengumuman lowongan kerja pada harian Republika edisi 28 November 2026, maka perkenankanlah saya mengajukan diri sebagai Analis Kepatuhan Syariah di perusahaan PT Amanah Syariah Fintech Indonesia." },
+          { key: "E", text: "Berdasarkan informasi lowongan pekerjaan yang dimuat dalam harian Republika pada tanggal 28 November 2026, saya bermaksud mengajukan permohonan untuk mengisi posisi Analis Kepatuhan Syariah di PT Amanah Syariah Fintech Indonesia." }
+        ],
+        answer: "E"
+      },
+      {
+        id: 2,
+        type: "pg",
+        stimulusId: "simulasi1",
+        question: "Perhatikan penulisan alamat tujuan surat pada kutipan pengumuman di atas! Apabila pelamar menuliskan alamat tujuan di bagian dalam surat (bukan pada sampul surat), perbaikan yang paling tepat sesuai kaidah EYD V adalah ....",
+        options: [
+          { key: "A", text: "Kepada Yth. Kepala Divisi Sumber Daya Insani PT. Amanah Syariah Fintech Indonesia, Jln. Jenderal Sudirman Kav. 45, Jakarta Selatan 12930." },
+          { key: "B", text: "Yth. Bapak Kepala Divisi Sumber Daya Insani PT Amanah Syariah Fintech Indonesia, Jalan Jenderal Sudirman Kav. 45, Jakarta Selatan 12930" },
+          { key: "C", text: "Yth. Kepala Divisi Sumber Daya Insani PT Amanah Syariah Fintech Indonesia, Jalan Jenderal Sudirman Kav. 45, Jakarta Selatan 12930" },
+          { key: "D", text: "Yth. Kepala Divisi Sumber Daya Insani PT Amanah Syariah Fintech Indonesia, Jalan Jenderal Sudirman Kavling 45, Jakarta Selatan 12930" },
+          { key: "E", text: "Kepada: Yth. Kepala Divisi Sumber Daya Insani PT Amanah Syariah Fintech Indonesia, Jl. Jend. Sudirman Kav. 45 Jakarta Selatan." }
+        ],
+        answer: "C"
+      },
+      {
+        id: 3,
+        type: "pg",
+        stimulusId: "simulasi1",
+        question: "Seorang pelamar lulusan S-1 Hukum Ekonomi Syariah dengan IPK 3,21 tetap nekat mengirimkan lamaran dengan memanipulasi angka IPK pada salinan transkrip nilai menjadi 3,28 agar lolos seleksi administrasi. Ditinjau dari integrasi nilai keislaman dan etika penyusunan surat lamaran, tindakan pelamar tersebut melanggar prinsip ....",
+        options: [
+          { key: "A", text: "qana'ah dan tawakal karena memaksakan kehendak di luar batas kemampuan akademiknya" },
+          { key: "B", text: "sidq (kejujuran) dan al-amanah al-ilmiyah yang menjadi fondasi keabsahan informasi kualifikasi pelamar" },
+          { key: "C", text: "ukhuwah dan ta'awun karena merugikan pelamar lain yang memiliki integritas akademik lebih tinggi" },
+          { key: "D", text: "ihsan dan istiqamah dalam menyelesaikan tanggung jawab audit keuangan syariah" },
+          { key: "E", text: "tawadhu dan zuhud karena menonjolkan pencapaian angka IPK secara berlebihan dalam surat lamaran" }
+        ],
+        answer: "B"
+      },
+      {
+        id: 4,
+        type: "pg",
+        stimulusId: "simulasi1",
+        question: "Kalimat penutup surat lamaran pekerjaan yang paling santun, efektif, serta mencerminkan perpaduan etika bahasa resmi dan nilai pengharapan kepada Allah Swt. tanpa terkesan berlebihan adalah ....",
+        options: [
+          { key: "A", text: "Atas perhatiannya, saya ucapkan beribu-ribu terima kasih dan semoga Allah Swt. membalas kebaikan Bapak/Ibu. Harapan saya untuk dapat mengikuti tahap seleksi berikutnya." },
+          { key: "B", text: "Demikian surat lamaran ini saya buat dengan sebenar-benarnya. Harapan saya untuk dapat mengikuti tahap seleksi berikutnya. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya mengucapkan terima kasih." },
+          { key: "C", text: "Demikian permohonan ini saya sampaikan. Atas kebijaksanaan Bapak/Ibu menerima saya bekerja di perusahaan ini, saya haturkan banyak terima kasih. Atas perhatian dan kesempatan yang Bapak/Ibu berikan." },
+          { key: "D", text: "Demikian dan cukup sekian surat lamaran dari saya, insya Allah saya siap bekerja keras dan amanah apabila Bapak/Ibu berkenan menerima saya." },
+          { key: "E", text: "Atas diterimanya saya sebagai karyawan di PT Amanah Syariah Fintech Indonesia, saya mengucapkan terima kasih yang sebesar-besarnya." }
+        ],
+        answer: "B"
+      },
+
+      // ==================== NOMOR 5 - 8 (SIMULASI 2 - PG) ====================
+      {
+        id: 5,
+        type: "pg",
+        stimulusId: "simulasi2",
+        question: "Kesalahan penerapan kaidah ejaan (EYD V) yang terdapat pada penggalan unsur identitas diri pelamar di atas ditunjukkan pada nomor ....",
+        options: [
+          { key: "A", text: "nomor (2), karena gelar akademik di belakang nama tidak boleh dicantumkan dalam surat lamaran pekerjaan" },
+          { key: "B", text: "nomor (3), karena tanda koma tidak seharusnya digunakan untuk memisahkan nama kota dan tanggal lahir" },
+          { key: "C", text: "nomor (4), karena singkatan strata pendidikan 'S-1' seharusnya ditulis tanpa tanda hubung menjadi 'S1'" },
+          { key: "D", text: "nomor (5), karena singkatan gelar keagamaan 'H.' dan gelar akademik 'Prof. Dr.' tidak boleh digabungkan dalam nama jalan" },
+          { key: "E", text: "nomor (2), (3), (4), (5), dan (6) sudah sepenuhnya tepat, kecuali kalimat pengantar nomor (1) yang tidak efektif karena kata 'adalah' dan 'sebagai berikut' bersifat pleonastis" }
+        ],
+        answer: "E"
+      },
+      {
+        id: 6,
+        type: "pg",
+        stimulusId: "simulasi2",
+        question: "Perhatikan rincian berkas lampiran pada nomor (7) sampai dengan (11)! Evaluasi ketepatan struktur dan kebahasaan pada bagian tersebut adalah ....",
+        options: [
+          { key: "A", text: "frasa 'bersama ini' pada nomor (7) tidak tepat karena surat lamaran dikirimkan secara langsung bersama seluruh lampirannya, seharusnya digunakan frasa 'dengan ini'" },
+          { key: "B", text: "kata 'fotokopi' pada nomor (9) dan (10) tidak baku menurut KBBI, seharusnya ditulis 'photo copy' atau 'foto kopi'" },
+          { key: "C", text: "kata 'dilegalisasi' pada nomor (9) merupakan bentuk tidak baku dari kata 'dilegalisir' sehingga perlu diperbaiki" },
+          { key: "D", text: "tanda titik koma (;) pada akhir rincian nomor (8), (9), dan (10) seharusnya diganti dengan tanda titik (.) karena setiap poin merupakan kalimat lengkap." },
+          { key: "E", text: "penulisan '4 x 6 cm' pada nomor (11) seharusnya ditulis tanpa spasi di antara tanda silang menjadi '4x6cm'" }
+        ],
+        answer: "A"
+      },
+      {
+        id: 7,
+        type: "pg",
+        stimulusId: "simulasi2",
+        question: "Dalam bagian promosi diri (kualifikasi) setelah perincian identitas, pelamar menuliskan kalimat: 'Saya memiliki etos kerja tinggi, terbiasa bekerja secara itqan (profesional dan tuntas), serta mampu mengelola tekanan kerja tanpa mengabaikan integritas moral.' Fungsi retoris penyisipan nilai itqan dalam kalimat tersebut adalah ....",
+        options: [
+          { key: "A", text: "menunjukkan proposisi nilai (value proposition) dan penguasaan kosakata bahasa Arab agar pembaca menganggap pelamar sebagai lulusan pesantren" },
+          { key: "B", text: "membangun proposisi nilai (value proposition) yang menghubungkan kompetensi teknis dengan komitmen spiritual terhadap kualitas hasil kerja" },
+          { key: "C", text: "menggantikan kebutuhan akan bukti sertifikat keahlian karena nilai moral lebih diutamakan daripada keterampilan teknis serta membangun proposisi nilai (value proposition)" },
+          { key: "D", text: "menyindir budaya kerja perusahaan konvensional yang dianggap kurang memperhatikan nilai-nilai keislaman" },
+          { key: "E", text: "memenuhi syarat wajib sistematika surat lamaran pekerjaan yang diatur dalam pedoman korespondensi resmi." }
+        ],
+        answer: "B"
+      },
+      {
+        id: 8,
+        type: "pg",
+        stimulusId: "simulasi2",
+        question: "Apabila pelamar mengawali pemerian identitas diri dengan kalimat lengkap 'Yang bertanda tangan di bawah ini, saya:', maka penulisan rincian 'nama', 'tempat, tanggal lahir', 'pendidikan terakhir', dan 'alamat' diawali huruf kapital ('Nama', 'Tempat, tanggal lahir', dst.). Perbedaan kaidah kapitalisasi tersebut terjadi karena ....",
+        options: [
+          { key: "A", text: "tanda titik dua (:) setelah kata 'saya' berfungsi mengakhiri kalimat sebelumnya sehingga rincian di bawahnya dianggap sebagai kalimat baru" },
+          { key: "B", text: "secara sintaksis rincian yang diawali titik dua setelah 'saya:' berdiri sebagai klausa mandiri, sedangkan setelah 'sebagai berikut:' rincian menjadi bagian langsung dari kalimat pengantar" },
+          { key: "C", text: "penulisan huruf kapital pada pemerian identitas bersifat manasuka bergantung pada preferensi estetika pelamar" },
+          { key: "D", text: "aturan EYD V mewajibkan seluruh awal baris dalam daftar perincian ditulis menggunakan huruf kapital tanpa terkecuali" },
+          { key: "E", text: "kata 'nama' dan 'alamat' merupakan nomina abstrak yang selalu ditulis dengan huruf kapital di awal baris sedangkan setelah 'sebagai berikut:'" }
+        ],
+        answer: "B"
+      },
+
+      // ==================== NOMOR 9 - 12 (SIMULASI 3 - PG) ====================
+      {
+        id: 9,
+        type: "pg",
+        stimulusId: "simulasi3",
+        question: "Analisis yang paling tepat mengenai ketepatan sistematika dan pilihan salam pembuka pada kutipan surat di atas adalah ....",
+        options: [
+          { key: "A", text: "penulisan 'Lampiran : Satu berkas' salah karena seharusnya ditulis menggunakan angka menjadi 'Lampiran : 1 berkas'" },
+          { key: "B", text: "penggunaan dua salam pembuka sekaligus ('Assalamualaikum warahmatullahi wabarakatuh,' dan 'Dengan hormat,') menimbulkan ketidakefektifan struktur; pelamar cukup memilih salah satu sesuai konteks lembaga" },
+          { key: "C", text: "penulisan tanggal surat 'Bandung, 12 November 2026' harus diakhiri tanda titik karena berada di bagian paling atas surat" },
+          { key: "D", text: "kata 'Hal' pada bagian kepala surat tidak baku dan harus diganti dengan kata 'Perihal' agar sesuai dengan kaidah surat resmi" },
+          { key: "E", text: "penulisan nama jalan 'Jalan Kiastramanggala' harus disingkat menjadi 'Jl. Kiastramanggala' untuk menghemat ruang" }
+        ],
+        answer: "B"
+      },
+      {
+        id: 10,
+        type: "pg",
+        stimulusId: "simulasi3",
+        question: "Perbedaan mendasar antara alinea pembuka surat lamaran pada Stimulus 3 dengan surat lamaran yang bersumber dari iklan lowongan kerja adalah ....",
+        options: [
+          { key: "A", text: "surat lamaran inisiatif sendiri tidak memerlukan penyebutan posisi jabatan yang dilamar karena belum tentu tersedia alangkah baiknya langsung menonjolkan kualifikasi" },
+          { key: "B", text: "surat lamaran inisiatif sendiri langsung menonjolkan kualifikasi, kompetensi, dan kontribusi nilai yang ditawarkan pelamar tanpa merujuk sumber informasi lowongan eksternal" },
+          { key: "C", text: "surat lamaran inisiatif sendiri wajib mencantumkan besaran gaji yang diharapkan pada paragraf pertama" },
+          { key: "D", text: "surat lamaran inisiatif sendiri tidak perlu melampirkan daftar riwayat hidup dan fotokopi ijazah dan wajib mencantumkan besaran gaji" },
+          { key: "E", text: "surat lamaran inisiatif sendiri bersifat nonformal sehingga tidak terikat pada aturan EYD V" }
+        ],
+        answer: "B"
+      },
+      {
+        id: 11,
+        type: "pg",
+        stimulusId: "simulasi3",
+        question: "Dalam konteks etika komunikasi bisnis Islam (qawlan sadidan dan qawlan kariman), penggunaan frasa 'kepedulian mendalam terhadap standar pelayanan pangan halal dan bergizi seimbang (halalan tayyiban)' pada paragraf pertama mencerminkan strategi persuasi yang ....",
+        options: [
+          { key: "A", text: "memanipulasi emosi penerima surat dengan menggunakan istilah-istilah agama agar tidak perlu diuji kompetensinya." },
+          { key: "B", text: "menyelaraskan visi personal pelamar dengan nilai inti institusi tujuan secara objektif dan relevan dengan bidang keahlian" },
+          { key: "C", text: "merendahkan kualitas layanan gizi di rumah sakit umum yang tidak berlabel syariah" },
+          { key: "D", text: "menyelaraskan visi personal dan menonjolkan kesalehan individual pelamar secara subjektif tanpa didukung pengalaman praktis" },
+          { key: "E", text: "mengabaikan aspek profesionalisme medis demi mengutamakan pendekatan dakwah semata" }
+        ],
+        answer: "B"
+      },
+      {
+        id: 12,
+        type: "pg",
+        stimulusId: "simulasi3",
+        question: "Perhatikan penulisan bagian tanda tangan penutup surat lamaran berikut: Hormat saya, [tanda tangan] Nadia Khairunnisa, S.Gz. Jika penulisan nama terang di bawah tanda tangan ditulis menjadi 'NADIA KHAIRUNNISA, S.GZ.', kesalahan fatal yang terjadi adalah ....",
+        options: [
+          { key: "A", text: "nama terang tidak boleh menggunakan huruf kapital seluruhnya dalam surat lamaran resmi" },
+          { key: "B", text: "gelar sarjana gizi (S.Gz.) berubah maknanya karena penulisan singkatan gelar akademik terikat aturan huruf kapital-nonkapital yang baku" },
+          { key: "C", text: "tanda koma sebelum gelar akademik harus dihilangkan apabila nama ditulis dengan huruf kapital semua" },
+          { key: "D", text: "pelamar tidak diperbolehkan mencantumkan tanda tangan basah pada surat lamaran yang dikirim secara fisik" },
+          { key: "E", text: "kata 'Hormat saya,' harus diubah menjadi 'Wassalamualaikum wr. wb.' agar selaras dengan gelar akademik" }
+        ],
+        answer: "B"
+      },
+
+      // ==================== NOMOR 13 - 15 (SIMULASI 4 - PG) ====================
+      {
+        id: 13,
+        type: "pg",
+        stimulusId: "simulasi4",
+        question: "Perbandingan kualitas kebahasaan dan etika komunikasi antara Teks A dan Teks B yang paling tepat adalah ....",
+        options: [
+          { key: "A", text: "Teks A lebih efektif karena menggunakan kalimat singkat dan langsung menjanjikan hasil instan kepada pimpinan sekolah sedangkan Teks B menyajikan bukti kompetensi terukur disertai kerendahan hati (tawadhu)" },
+          { key: "B", text: "Teks A mengandung pemborosan kata ('sangat memuaskan sekali') dan nada klaim berlebihan (arogansi), sedangkan Teks B menyajikan bukti kompetensi terukur disertai kerendahan hati (tawadhu)" },
+          { key: "C", text: "Teks B menyajikan bukti kompetensi terukur serta efektif karena mengutip hadis Nabi yang tidak memiliki relevansi dengan kompetensi pengembangan modul ajar" },
+          { key: "D", text: "Teks B sama-sama melanggar prinsip kesantunan berbahasa karena menggunakan pronomina persona pertama 'saya' dan Teks A lebih efektif karena menggunakan kalimat singkat dan langsung menjanjikan hasil instan kepada pimpinan sekolah" },
+          { key: "E", text: "Teks B mengandung kesalahan struktur kalimat majemuk bertingkat karena diawali dengan preposisi 'sebagai' dan Teks A mengandung pemborosan kata ('sangat memuaskan sekali') dan nada klaim berlebihan (arogansi)" }
+        ],
+        answer: "B"
+      },
+      {
+        id: 14,
+        type: "pg",
+        stimulusId: "simulasi4",
+        question: "Unsur intrinsik surat lamaran pekerjaan yang dominan ditonjolkan pada Teks B adalah ....",
+        options: [
+          { key: "A", text: "tesis penawaran jasa disertai argumen pembuktian kompetensi dan motivasi pengabdian" },
+          { key: "B", text: "perincian daftar lampiran administratif dan riwayat pendidikan dasar hingga perguruan tinggi" },
+          { key: "C", text: "pernyataan kesediaan ditempatkan di seluruh wilayah kerja yayasan pendidikan" },
+          { key: "D", text: "permohonan maaf atas kekurangan berkas administrasi yang belum dapat dilampirkan" },
+          { key: "E", text: "rincian jadwal wawancara yang diajukan pelamar kepada pihak sekolah" }
+        ],
+        answer: "A"
+      },
+      {
+        id: 15,
+        type: "pg",
+        stimulusId: "simulasi4",
+        question: "Apabila kalimat pada Teks A diperbaiki menjadi kalimat efektif yang santun dan bebas dari pleonasme, hasil suntingan yang paling tepat adalah ....",
+        options: [
+          { key: "A", text: "Saya adalah merupakan lulusan terbaik Fakultas Tarbiyah dan Ilmu Keguruan dengan predikat sangat memuaskan." },
+          { key: "B", text: "Saya lulusan terbaik Fakultas Tarbiyah dan Ilmu Keguruan dengan predikat sangat memuaskan, menguasai metode pembelajaran digital." },
+          { key: "C", text: "Saya lulusan paling terbaik dari Fakultas Tarbiyah dan Ilmu Keguruan yang sangat menguasai sekali metode pembelajaran digital." },
+          { key: "D", text: "Sebagai lulusan terbaik di Fakultas Tarbiyah dan Ilmu Keguruan, maka saya menguasai berbagai metode pembelajaran digital." },
+          { key: "E", text: "Saya merupakan lulusan terbaik dari pada Fakultas Tarbiyah dan Ilmu Keguruan dengan nilai memuaskan sekali." }
+        ],
+        answer: "B"
+      },
+
+      // ==================== NOMOR 16 - 20 (SIMULASI 6 & 7 - PILIHAN GANDA KOMPLEKS) ====================
+      {
+        id: 16,
+        type: "pgk",
+        stimulusId: "simulasi6",
+        question: "Identifikasilah kesalahan sistematika dan penulisan kepala surat serta alamat tujuan pada draf surat lamaran di atas! (Pilih jawaban lebih dari satu)",
+        options: [
+          { key: "A", text: "Penulisan tanggal surat 'Yogyakarta, 20-11-2026' tidak baku dalam surat resmi; nama bulan seharusnya ditulis dengan huruf menjadi 'Yogyakarta, 20 November 2026'." },
+          { key: "B", text: "Penulisan singkatan 'Lamp.' dan tanda titik setelah 'PT.' merupakan bentuk tidak baku dalam korespondensi resmi sesuai EYD V." },
+          { key: "C", text: "Penggunaan 'Kepada Yth. Bapak Pimpinan HRD' mengandung pleonasme dan sapaan ganda ('Bapak' dan 'Pimpinan') yang tidak efektif." },
+          { key: "D", text: "Penulisan 'D.I. Yogyakarta' salah karena singkatan nama daerah tidak pernah menggunakan tanda titik." },
+          { key: "E", text: "Urutan 'Lamp.' dan 'Hal' harus dibalik karena 'Hal' selalu wajib ditulis di atas 'Lampiran'." }
+        ],
+        answer: ["A", "B", "C"]
+      },
+      {
+        id: 17,
+        type: "pgk",
+        stimulusId: "simulasi6",
+        question: "Evaluasilah ketepatan penggunaan ejaan (EYD V) dan keefektifan kalimat pada bagian salam pembuka, isi, hingga salam penutup draf surat tersebut! (Pilih jawaban lebih dari satu)",
+        options: [
+          { key: "A", text: "Penulisan 'Dengan Hormat,' dan 'Hormat Saya,' salah karena huruf pertama kata kedua pada ungkapan salam pembuka dan salam penutup tidak boleh ditulis dengan huruf kapital." },
+          { key: "B", text: "Kalimat pertama paragraf pembuka tidak efektif karena menggunakan konjungsi 'maka' setelah anak kalimat yang didahului preposisi 'sehubungan dengan' serta menggunakan kata asing 'website' tanpa cetak miring atau padanan 'laman'." },
+          { key: "C", text: "Penulisan gelar 'A.Md.Ak.' pada nama pelamar sudah sesuai dengan aturan singkatan gelar vokasi dalam EYD V." },
+          { key: "D", text: "Penggunaan pronomina '-nya' pada frasa 'Atas perhatiannya' dalam surat lamaran resmi tidak tepat karena merujuk kepada orang ketiga, seharusnya 'Atas perhatian Bapak/Ibu'." },
+          { key: "E", text: "Kata 'D-III' seharusnya ditulis menjadi 'D3' tanpa tanda hubung dan tanpa angka Romawi." }
+        ],
+        answer: ["A", "B", "C", "D"]
+      },
+      {
+        id: 18,
+        type: "pgk",
+        stimulusId: "simulasi6",
+        question: "Berdasarkan muatan nilai keislaman dalam draf surat tersebut, manakah pernyataan yang paling tepat mengenai penguatan argumen kualifikasi pelamar agar surat lamaran menjadi lebih meyakinkan? (Pilih semua jawaban yang benar)",
+        options: [
+          { key: "A", text: "Pelamar dapat memperjelas bagaimana prinsip kejujuran (sidq) dan kehati-hatian diterapkan secara konkret saat memverifikasi kelayakan nasabah mikro selama magang." },
+          { key: "B", text: "Pengalaman magang selama enam bulan di koperasi syariah merupakan bukti empiris (argumen fakta) yang mendukung klaim kompetensi pelamar." },
+          { key: "C", text: "Pelamar perlu menambahkan janji bahwa ia tidak akan menuntut gaji tetap asalkan mendapat berkah dari bekerja di lembaga syariah." },
+          { key: "D", text: "Penyertaan prinsip tanggung jawab (amanah) selaras dengan karakter posisi Staf Pembiayaan Mikro Syariah yang mengelola dana umat." }
+        ],
+        answer: ["A", "B", "D"]
+      },
+      {
+        id: 19,
+        type: "pgk",
+        stimulusId: "simulasi7",
+        question: "Berdasarkan ilustrasi kasus tersebut, analisis manakah yang paling tepat mengenai hubungan antara prosedur pengiriman surat lamaran dengan etika Islam? (Pilih jawaban lebih dari satu)",
+        options: [
+          { key: "A", text: "Sikap Aisyah mencerminkan prinsip al-'adl (keadilan) dan integritas karena menghormati kesetaraan peluang bagi seluruh pelamar tanpa memanfaatkan privilese kekerabatan." },
+          { key: "B", text: "Menolak jalur nepotisme dalam proses melamar kerja merupakan bagian dari upaya menjaga kehalalan pintu masuk rezeki agar terhindar dari unsur zalim terhadap hak pelamar lain." },
+          { key: "C", text: "Tindakan Aisyah tergolong kurang bijaksana karena dalam Islam berbakti dan menaati tawaran kerabat dekat lebih utama daripada aturan administratif perusahaan." },
+          { key: "D", text: "Kepatuhan mengikuti instruksi teknis pengiriman surel dan subjek berkas merupakan indikator awal kedisiplinan dan kecermatan administratif pelamar." },
+          { key: "E", text: "Surat lamaran yang dikirimkan melalui surel tidak memerlukan struktur surat resmi karena bersifat digital." }
+        ],
+        answer: ["A", "B", "D"]
+      },
+      {
+        id: 20,
+        type: "pgk",
+        stimulusId: "simulasi7",
+        question: "Apabila Aisyah menyusun surat lamaran pekerjaan untuk dikirimkan melalui pos-el (surel) sesuai ilustrasi di atas, manakah ketentuan korespondensi digital yang tepat diterapkan? (Pilih jawaban lebih dari satu)",
+        options: [
+          { key: "A", text: "Badan surel (email body) diisi dengan surat lamaran ringkas dan santun yang memuat salam pembuka, tujuan melamar, ringkasan kualifikasi, serta salam penutup, sedangkan berkas lengkap dilampirkan dalam format PDF." },
+          { key: "B", text: "Penamaan berkas lampiran PDF dibuat secara profesional dan terstruktur (misalnya: Lamaran_KoordinatorZakat_Aisyah.pdf) agar memudahkan tim seleksi mengidentifikasi dokumen." },
+          { key: "C", text: "Badan surel dikosongkan sama sekali karena seluruh isi surat lamaran sudah tercantum di dalam berkas PDF yang dilampirkan." },
+          { key: "D", text: "Pada surat lamaran yang dikirimkan via surel, bagian tempat dan tanggal pembuatan surat serta tanda tangan digital/pindaian tetap dicantumkan pada dokumen resmi." },
+          { key: "E", text: "Pelamar mencantumkan informasi hubungan kekerabatan dengan manajer lembaga pada paragraf pembuka sebagai nilai tambah kualifikasi." }
+        ],
+        answer: ["A", "B", "D"]
+      },
+
+      // ==================== NOMOR 21 - 25 (ARTIKEL ILMIAH POPULER - BENAR / SALAH) ====================
+      {
+        id: 21,
+        type: "bs",
+        stimulusText: "Artikel ilmiah populer merupakan tulisan berbasis ilmu pengetahuan, fakta, dan data empiris yang dikemas menggunakan bahasa jurnalistik yang ringan dan komunikatif. Berbeda dengan laporan penelitian murni atau jurnal akademik yang ditujukan bagi kalangan terbatas, artikel ilmiah populer ditulis untuk menjembatani hasil riset agar dapat dipahami dan dinikmati oleh masyarakat umum melalui media massa seperti surat kabar, majalah, maupun portal berita daring.",
+        question: "Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+        statements: [
+          { text: "Artikel ilmiah populer mengutamakan gaya bahasa yang santai sehingga penulis bebas mengabaikan keakuratan data empiris.", answer: "Salah" },
+          { text: "Sasaran utama pembaca artikel ilmiah populer adalah masyarakat luas dari berbagai latar belakang pendidikan.", answer: "Benar" },
+          { text: "Media publikasi artikel ilmiah populer umumnya berupa surat kabar, majalah, atau media massa daring, bukan sekadar jurnal teknis tertutup.", answer: "Benar" }
+        ]
+      },
+      {
+        id: 22,
+        type: "bs",
+        stimulusText: "Meskipun bersifat populer, artikel ilmiah tetap terikat pada kaidah keilmuan seperti objektivitas dan kelogisan berpikir. Penulis tidak boleh menyampaikan gagasan berdasarkan mitos, prasangka emosional, atau opini tanpa dasar. Setiap argumen dalam artikel ilmiah populer harus didukung oleh bukti nyata, statistik, hasil pengamatan, atau rujukan pendapat ahli yang relevan dengan persoalan yang dibahas.",
+        question: "Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+        statements: [
+          { text: "Penggunaan data statistik dan hasil riset ahli tetap diperlukan dalam artikel ilmiah populer untuk memperkuat objektivitas tulisan.", answer: "Benar" },
+          { text: "Penulis artikel ilmiah populer diperbolehkan memasukkan pandangan emosional yang tidak teruji demi menarik simpati pembaca.", answer: "Salah" },
+          { text: "Kelogisan dan kesesuaian dengan fakta lapangan merupakan syarat mutlak yang membedakan artikel ilmiah populer dari cerita fiksi.", answer: "Benar" }
+        ]
+      },
+      {
+        id: 23,
+        type: "bs",
+        stimulusText: "Struktur penyajian artikel ilmiah populer jauh lebih fleksibel dibandingkan skripsi atau makalah akademik yang memiliki pembagian bab kaku seperti Bab I hingga Bab V. Artikel ilmiah populer umumnya tersusun atas judul yang memikat, bagian pembuka (lead) untuk menarik minat baca, bagian isi yang menguraikan fakta serta analisis masalah secara mengalir, dan bagian penutup yang berisi simpulan atau ajakan reflektif.",
+        question: "Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+        statements: [
+          { text: "Artikel ilmiah populer wajib mencantumkan halaman pengesahan, abstrak 250 kata, dan pembagian Bab I sampai Bab V secara kaku.", answer: "Salah" },
+          { text: "Bagian pembuka (lead) pada artikel ilmiah populer berfungsi memancing rasa ingin tahu pembaca sebelum masuk ke pembahasan inti.", answer: "Benar" },
+          { text: "Judul artikel ilmiah populer dirancang singkat, padat, dan menarik perhatian tanpa menghilangkan inti persoalan ilmiah yang dibahas.", answer: "Benar" }
+        ]
+      },
+      {
+        id: 24,
+        type: "bs",
+        stimulusText: "Dalam aspek kebahasaan, artikel ilmiah populer menghindari istilah-istilah teknis yang terlalu rumit dan asing bagi orang awam. Jika istilah ilmiah tertentu harus digunakan, penulis akan menyertakan penjelasan sederhana atau analogi yang dekat dengan kehidupan sehari-hari. Selain itu, kalimat disusun secara efektif, lugas, dan menggunakan paragraf yang relatif pendek agar nyaman dibaca.",
+        question: "Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+        statements: [
+          { text: "Penggunaan analogi sederhana dalam artikel ilmiah populer bertujuan membantu pembaca awam memahami konsep ilmiah yang rumit.", answer: "Benar" },
+          { text: "Semakin banyak istilah teknis asing tanpa penjelasan digunakan, semakin tinggi kualitas suatu artikel ilmiah populer.", answer: "Salah" },
+          { text: "Penyusunan kalimat efektif dan paragraf ringkas mendukung sifat komunikatif pada artikel ilmiah populer.", answer: "Benar" }
+        ]
+      },
+      {
+        id: 25,
+        type: "bs",
+        stimulusText: "Proses penulisan artikel ilmiah populer diawali dengan pemilihan topik aktual yang dekat dengan kepentingan publik, dilanjutkan dengan pengumpulan referensi serta fakta pendukung yang valid. Setelah menyusun kerangka gagasan dan menulis draf secara runtut, penulis melakukan tahap penyuntingan (editing) guna memastikan ketepatan ejaan, kejelasan alur informasi, serta akurasi data sebelum dikirim ke redaksi media.",
+        question: "Tentukan Benar atau Salah untuk setiap pernyataan berikut!",
+        statements: [
+          { text: "Pemilihan topik yang aktual dan relevan dengan kehidupan masyarakat menjadi langkah awal yang penting dalam menulis artikel ilmiah populer.", answer: "Benar" },
+          { text: "Tahap penyuntingan (editing) tidak diperlukan pada artikel ilmiah populer karena redaksi media tidak memperhatikan ketepatan ejaan.", answer: "Salah" },
+          { text: "Pengumpulan fakta pendukung dan referensi dilakukan sebelum penulis menyusun draf akhir agar argumen tetap terarah.", answer: "Benar" }
+        ]
+      }
+    ];
+
+    /**
+     * FALLBACK DATA SISWA KELAS XII/FASE F (JIKA KONEKSI SERVER TERGANGGU)
+     */
+    const FALLBACK_STUDENTS = [
+      "Ahyan Keysan Jadulhaq Laliyo",
+      "Alifah Afrah Achmad",
+      "Aljuhar R. Daud",
+      "Caesar Jusuf Pratama",
+      "Dhean Rizky Djata",
+      "Faiza Alya Syafira Idrus",
+      "Fathil Al Saajid Umar",
+      "Khafifah S. Hanasi",
+      "Khairunnisa Salsabila Lihawa",
+      "Khalisa Naziyah Yunus",
+      "Moh. Alfie Syahri Hunowu",
+      "Moh. Fahri Atthiyah Ismail",
+      "Muh. Tristan Dunggio",
+      "Najma Kamilah Hamzah",
+      "Rezky Al'Fahrezi Kasim",
+      "Silvawati Tomomi",
+      "Syahid Ahsan Amal Usman",
+      "Syauqy Raihan Hasan",
+      "Tiska Adam",
+      "Wahid Adrian katili",
+      "Wanly Rezlani Lawadjo",
+      "Zahratul Maimuna Pautina",
+      "Zatyamardika Zahbany Nur"
+    ];
+
+    /**
+     * STATE APLIKASI GLOBAL
+     */
+    let appState = {
+      students: [],
+      subjects: ["Bahasa Indonesia"],
+      submittedRecords: [], // [{ nama, mapel }] dari GAS atau localStorage
+      currentUser: null,
+      currentSubject: "Bahasa Indonesia",
+      questions: [], // Soal yang telah diacak per siswa
+      currentIndex: 0,
+      answers: {},   // { [questionId]: value }
+      doubts: {},    // { [questionId]: boolean }
+      remainingSeconds: EXAM_CONFIG.durationMinutes * 60,
+      startTimeISO: null,
+      tabViolations: 0,
+      isExamActive: false,
+      timerInterval: null,
+      fontSize: "base"
+    };
+
+    // =========================================================================
+    // INISIALISASI & FETCH DATA DARI GOOGLE APPS SCRIPT (GET)
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      fetchInitialData();
+      setupSearchFilter();
+      setupLoginHandler();
+      setupAntiCheatListener();
+    });
+
+    async function fetchInitialData() {
+      const statusDot = document.getElementById("statusDot");
+      const statusText = document.getElementById("statusText");
+
+      statusDot.className = "w-2 h-2 rounded-full bg-amber-500 animate-ping";
+      statusText.textContent = "Menghubungkan ke server sekolah...";
+
+      // Jika GAS_URL masih placeholder default, gunakan data demo lokal dengan pemberitahuan jelas
+      if (!GAS_URL || GAS_URL.includes("MASUKKAN_URL_WEB_APP_GAS")) {
+        appState.students = [...FALLBACK_STUDENTS];
+        appState.subjects = ["Bahasa Indonesia"];
+        renderStudentDropdown(appState.students);
+        renderSubjectDropdown(appState.subjects);
+        statusDot.className = "w-2 h-2 rounded-full bg-amber-500";
+        statusText.textContent = "Mode Offline/Preview (Konfigurasi GAS_URL belum diisi)";
+        return;
+      }
+
+      showLoading("Mengambil Data Peserta", "Menyinkronkan daftar siswa dan mata pelajaran dari server...");
+
+      try {
+        const response = await fetch(GAS_URL, {
+          method: "GET",
+          redirect: "follow"
+        });
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+
+        // Mendukung berbagai format key JSON dari GAS (siswa/students, mapel/subjects, sudahUjian/submitted)
+        const rawStudents = data.siswa || data.students || data.namaSiswa || [];
+        const rawSubjects = data.mapel || data.subjects || data.mataPelajaran || ["Bahasa Indonesia"];
+        const rawSubmitted = data.sudahUjian || data.submitted || data.rekap || [];
+
+        appState.students = Array.isArray(rawStudents) && rawStudents.length > 0 ? rawStudents : [...FALLBACK_STUDENTS];
+        appState.subjects = Array.isArray(rawSubjects) && rawSubjects.length > 0 ? rawSubjects : ["Bahasa Indonesia"];
+        appState.submittedRecords = Array.isArray(rawSubmitted) ? rawSubmitted : [];
+
+        renderStudentDropdown(appState.students);
+        renderSubjectDropdown(appState.subjects);
+
+        statusDot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        statusText.textContent = `Terhubung • ${appState.students.length} peserta terdaftar`;
+      } catch (err) {
+        console.error("Gagal fetch GET ke GAS:", err);
+        appState.students = [...FALLBACK_STUDENTS];
+        renderStudentDropdown(appState.students);
+        statusDot.className = "w-2 h-2 rounded-full bg-rose-500";
+        statusText.textContent = "Gagal memuat dari server, menggunakan daftar cadangan";
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function renderStudentDropdown(list) {
+      const select = document.getElementById("studentSelect");
+      const helper = document.getElementById("studentCountHelper");
+      const currentVal = select.value;
+
+      select.innerHTML = `<option value="">-- Pilih Nama Siswa (${list.length} ditemukan) --</option>`;
+      list.forEach((item) => {
+        const name = typeof item === "string" ? item : (item.nama || item.name || "");
+        if (!name) return;
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+
+      if (currentVal && list.some(i => (typeof i === "string" ? i : i.nama) === currentVal)) {
+        select.value = currentVal;
+      }
+      helper.textContent = `Menampilkan ${list.length} peserta ujian.`;
+    }
+
+    function renderSubjectDropdown(list) {
+      const select = document.getElementById("subjectSelect");
+      select.innerHTML = "";
+      list.forEach((subj) => {
+        const name = typeof subj === "string" ? subj : (subj.mapel || subj.name || "Bahasa Indonesia");
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = `${name} (Kelas XII / Fase F)`;
+        select.appendChild(opt);
+      });
+    }
+
+    function setupSearchFilter() {
+      const searchInput = document.getElementById("studentSearchInput");
+      searchInput.addEventListener("input", (e) => {
+        const keyword = e.target.value.toLowerCase().trim();
+        const filtered = appState.students.filter((item) => {
+          const name = (typeof item === "string" ? item : (item.nama || "")).toLowerCase();
+          return name.includes(keyword);
+        });
+        renderStudentDropdown(filtered);
+        if (filtered.length === 1) {
+          const singleName = typeof filtered[0] === "string" ? filtered[0] : filtered[0].nama;
+          document.getElementById("studentSelect").value = singleName;
+        }
+      });
+    }
+
+    // =========================================================================
+    // VALIDASI LOGIN & PEMULIHAN SESI LOCALSTORAGE
+    // =========================================================================
+    function setupLoginHandler() {
+      const form = document.getElementById("loginForm");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const studentName = document.getElementById("studentSelect").value.trim();
+        const subjectName = document.getElementById("subjectSelect").value.trim();
+
+        if (!studentName) {
+          showModal({
+            type: "warning",
+            title: "Nama Peserta Belum Dipilih",
+            message: "Silakan cari dan pilih nama Anda terlebih dahulu pada daftar peserta didik sebelum memulai ujian.",
+            confirmText: "Mengerti",
+            hideCancel: true
+          });
+          return;
+        }
+
+        // Cek apakah siswa sudah pernah mengumpulkan ujian pada mapel yang sama (Local & Server)
+        if (hasAlreadySubmitted(studentName, subjectName)) {
+          showModal({
+            type: "danger",
+            title: "Akses Ujian Ditolak",
+            message: `Peserta atas nama <strong>${escapeHtml(studentName)}</strong> tercatat sudah mengumpulkan jawaban untuk mata pelajaran <strong>${escapeHtml(subjectName)}</strong>. Ujian tidak dapat dikerjakan ulang.`,
+            confirmText: "Tutup",
+            hideCancel: true
+          });
+          return;
+        }
+
+        startExamSession(studentName, subjectName);
+      });
+    }
+
+    function getSubmissionLockKey(studentName, subjectName) {
+      return `${EXAM_CONFIG.storagePrefix}LOCK_${btoa(encodeURIComponent(studentName + "::" + subjectName))}`;
+    }
+
+    function getSessionStorageKey(studentName, subjectName) {
+      return `${EXAM_CONFIG.storagePrefix}SESSION_${btoa(encodeURIComponent(studentName + "::" + subjectName))}`;
+    }
+
+    function hasAlreadySubmitted(studentName, subjectName) {
+      // 1. Cek localStorage
+      if (localStorage.getItem(getSubmissionLockKey(studentName, subjectName)) === "SUBMITTED") {
+        return true;
+      }
+      // 2. Cek data rekap yang diambil dari server GAS
+      const normName = studentName.toLowerCase().trim();
+      const normSubj = subjectName.toLowerCase().trim();
+      return appState.submittedRecords.some((rec) => {
+        const rName = (rec.nama || rec.namaSiswa || rec.name || "").toLowerCase().trim();
+        const rSubj = (rec.mapel || rec.mataPelajaran || rec.subject || "").toLowerCase().trim();
+        return rName === normName && rSubj === normSubj;
+      });
+    }
+
+    function startExamSession(studentName, subjectName) {
+      appState.currentUser = studentName;
+      appState.currentSubject = subjectName;
+
+      const sessionKey = getSessionStorageKey(studentName, subjectName);
+      const savedSessionRaw = localStorage.getItem(sessionKey);
+
+      if (savedSessionRaw) {
+        try {
+          const saved = JSON.parse(savedSessionRaw);
+          // Pulihkan urutan soal yang sudah diacak sebelumnya agar konsisten saat refresh
+          const questionMap = new Map(QUESTION_BANK.map(q => [q.id, q]));
+          appState.questions = saved.questionOrder.map(id => questionMap.get(id)).filter(Boolean);
+          appState.answers = saved.answers || {};
+          appState.doubts = saved.doubts || {};
+          appState.remainingSeconds = typeof saved.remainingSeconds === "number" ? saved.remainingSeconds : EXAM_CONFIG.durationMinutes * 60;
+          appState.tabViolations = saved.tabViolations || 0;
+          appState.startTimeISO = saved.startTimeISO || new Date().toISOString();
+          appState.currentIndex = saved.currentIndex || 0;
+        } catch (e) {
+          initializeFreshExamState();
+        }
+      } else {
+        initializeFreshExamState();
+      }
+
+      // Update Header UI
+      document.getElementById("headerStudentName").textContent = studentName;
+      document.getElementById("headerSubjectBadge").textContent = subjectName;
+      updateViolationBadgeUI();
+
+      // Switch View
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("examView").classList.remove("hidden");
+      document.getElementById("examView").classList.add("flex");
+
+      appState.isExamActive = true;
+      saveProgressToLocal();
+      renderNavigationGrid();
+      renderCurrentQuestion();
+      startCountdownTimer();
+    }
+
+    function initializeFreshExamState() {
+      // Acak urutan soal menggunakan Fisher-Yates Shuffle
+      appState.questions = shuffleArray([...QUESTION_BANK]);
+      appState.answers = {};
+      appState.doubts = {};
+      appState.remainingSeconds = EXAM_CONFIG.durationMinutes * 60;
+      appState.tabViolations = 0;
+      appState.startTimeISO = new Date().toISOString();
+      appState.currentIndex = 0;
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function saveProgressToLocal() {
+      if (!appState.currentUser || !appState.isExamActive) return;
+      const sessionKey = getSessionStorageKey(appState.currentUser, appState.currentSubject);
+      const payload = {
+        questionOrder: appState.questions.map(q => q.id),
+        answers: appState.answers,
+        doubts: appState.doubts,
+        remainingSeconds: appState.remainingSeconds,
+        tabViolations: appState.tabViolations,
+        startTimeISO: appState.startTimeISO,
+        currentIndex: appState.currentIndex
+      };
+      localStorage.setItem(sessionKey, JSON.stringify(payload));
+    }
+
+    // =========================================================================
+    // TIMER HITUNG MUNDUR & AUTO-SUBMIT
+    // =========================================================================
+    function startCountdownTimer() {
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+      updateTimerDisplay();
+
+      appState.timerInterval = setInterval(() => {
+        if (!appState.isExamActive) {
+          clearInterval(appState.timerInterval);
+          return;
+        }
+
+        appState.remainingSeconds -= 1;
+        updateTimerDisplay();
+
+        // Simpan setiap 5 detik agar tidak membebani I/O
+        if (appState.remainingSeconds % 5 === 0) {
+          saveProgressToLocal();
+        }
+
+        if (appState.remainingSeconds <= 0) {
+          clearInterval(appState.timerInterval);
+          appState.remainingSeconds = 0;
+          updateTimerDisplay();
+          submitExamToServer(true); // Auto-submit karena waktu habis
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const total = Math.max(0, appState.remainingSeconds);
+      const hrs = Math.floor(total / 3600);
+      const mins = Math.floor((total % 3600) / 60);
+      const secs = total % 60;
+
+      const formatted = [
+        String(hrs).padStart(2, "0"),
+        String(mins).padStart(2, "0"),
+        String(secs).padStart(2, "0")
+      ].join(":");
+
+      const displayEl = document.getElementById("timerDisplay");
+      const timerBox = document.getElementById("timerBox");
+      displayEl.textContent = formatted;
+
+      // Peringatan visual jika sisa waktu di bawah 5 menit
+      if (total <= 300) {
+        timerBox.classList.remove("bg-slate-900");
+        timerBox.classList.add("bg-rose-600", "animate-pulse");
+      } else {
+        timerBox.classList.add("bg-slate-900");
+        timerBox.classList.remove("bg-rose-600", "animate-pulse");
+      }
+    }
+
+    // =========================================================================
+    // ANTI-CHEAT: DETEKSI PERPINDAHAN TAB (VISIBILITYCHANGE)
+    // =========================================================================
+    function setupAntiCheatListener() {
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && appState.isExamActive) {
+          appState.tabViolations += 1;
+          saveProgressToLocal();
+          updateViolationBadgeUI();
+        } else if (!document.hidden && appState.isExamActive && appState.tabViolations > 0) {
+          // Tampilkan peringatan sopan saat siswa kembali ke tab ujian
+          showModal({
+            type: "warning",
+            title: "Peringatan Aktivitas Layar",
+            message: `Sistem mendeteksi Anda berpindah tab atau meninggalkan layar ujian. Kejadian ini telah dicatat (<strong>Pelanggaran ke-${appState.tabViolations}</strong>) dan akan dilaporkan ke pengawas ujian. Mohon tetap fokus pada halaman ujian.`,
+            confirmText: "Saya Mengerti & Lanjutkan Ujian",
+            hideCancel: true
+          });
+        }
+      });
+    }
+
+    function updateViolationBadgeUI() {
+      const badge = document.getElementById("tabViolationBadge");
+      const text = document.getElementById("tabViolationCountText");
+      if (appState.tabViolations > 0) {
+        badge.classList.remove("hidden");
+        badge.classList.add("flex");
+        text.textContent = `${appState.tabViolations}x Pindah Tab`;
+      }
+    }
+
+    // =========================================================================
+    // RENDER SOAL & INTERAKSI JAWABAN (PG, PGK, BENAR/SALAH)
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const q = appState.questions[appState.currentIndex];
+      if (!q) return;
+
+      // Nomor & Badge Tipe Soal
+      document.getElementById("currentQuestionNumber").textContent = appState.currentIndex + 1;
+      const typeLabels = {
+        pg: "Pilihan Ganda",
+        pgk: "Pilihan Ganda Kompleks (Multi-Jawaban)",
+        bs: "Benar / Salah"
+      };
+      document.getElementById("questionTypeBadge").textContent = typeLabels[q.type] || "Soal";
+
+      // Stimulus / Bacaan
+      const stimulusContainer = document.getElementById("stimulusContainer");
+      const stimulusTitle = document.getElementById("stimulusTitle");
+      const stimulusBody = document.getElementById("stimulusBody");
+
+      if (q.stimulusId && STIMULI[q.stimulusId]) {
+        const stim = STIMULI[q.stimulusId];
+        stimulusContainer.classList.remove("hidden");
+        stimulusTitle.textContent = stim.title;
+        stimulusBody.innerHTML = stim.paragraphs
+          .map(p => `<p class="indent-6">${escapeHtml(p)}</p>`)
+          .join("");
+      } else if (q.stimulusText) {
+        stimulusContainer.classList.remove("hidden");
+        stimulusTitle.textContent = "Cermati Kutipan Teks Berikut!";
+        stimulusBody.innerHTML = `<p class="italic text-slate-700">"${escapeHtml(q.stimulusText)}"</p>`;
+      } else {
+        stimulusContainer.classList.add("hidden");
+      }
+
+      // Pertanyaan
+      const qTextEl = document.getElementById("questionText");
+      qTextEl.textContent = q.question;
+      applyFontSizeClass();
+
+      // Render Opsi Jawaban sesuai tipe soal
+      const container = document.getElementById("answerOptionsContainer");
+      container.innerHTML = "";
+
+      if (q.type === "pg") {
+        renderSingleChoiceOptions(q, container);
+      } else if (q.type === "pgk") {
+        renderMultipleChoiceOptions(q, container);
+      } else if (q.type === "bs") {
+        renderTrueFalseTable(q, container);
+      }
+
+      // Update Status Tombol Prev, Next, Ragu-ragu
+      document.getElementById("prevBtn").disabled = appState.currentIndex === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      if (appState.currentIndex === appState.questions.length - 1) {
+        nextBtn.innerHTML = `<span>Selesai & Kumpulkan</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`;
+        nextBtn.classList.remove("bg-islamic-600", "hover:bg-islamic-700");
+        nextBtn.classList.add("bg-rose-600", "hover:bg-rose-700");
+        nextBtn.onclick = confirmSubmitExam;
+      } else {
+        nextBtn.innerHTML = `<span>Selanjutnya</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>`;
+        nextBtn.classList.add("bg-islamic-600", "hover:bg-islamic-700");
+        nextBtn.classList.remove("bg-rose-600", "hover:bg-rose-700");
+        nextBtn.onclick = () => navigateQuestion(1);
+      }
+
+      updateDoubtButtonUI();
+      renderNavigationGrid();
+    }
+
+    // 1. Render Pilihan Ganda Tunggal (Radio)
+    function renderSingleChoiceOptions(q, container) {
+      const selected = appState.answers[q.id] || null;
+      q.options.forEach((opt) => {
+        const isSelected = selected === opt.key;
+        const card = document.createElement("label");
+        card.className = `option-card flex items-start gap-3.5 p-4 rounded-xl border-2 cursor-pointer ${
+          isSelected
+            ? "border-islamic-600 bg-islamic-50/70 shadow-xs"
+            : "border-slate-200 bg-white hover:border-islamic-300 hover:bg-slate-50/60"
+        }`;
+
+        card.innerHTML = `
+          <input type="radio" name="q_${q.id}" value="${opt.key}" class="sr-only" ${isSelected ? "checked" : ""} />
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-display font-bold text-sm shrink-0 transition ${
+            isSelected
+              ? "bg-islamic-600 text-white"
+              : "bg-slate-100 text-slate-700"
+          }">${opt.key}</span>
+          <span class="text-sm sm:text-base text-slate-800 pt-1 leading-relaxed">${escapeHtml(opt.text)}</span>
+        `;
+
+        card.addEventListener("click", () => {
+          appState.answers[q.id] = opt.key;
+          saveProgressToLocal();
+          renderCurrentQuestion();
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    // 2. Render Pilihan Ganda Kompleks / Multi-Jawaban (Checkbox)
+    function renderMultipleChoiceOptions(q, container) {
+      const selectedList = Array.isArray(appState.answers[q.id]) ? appState.answers[q.id] : [];
+
+      const hint = document.createElement("div");
+      hint.className = "text-xs font-semibold text-islamic-700 bg-islamic-50 border border-islamic-200 px-3.5 py-2 rounded-lg mb-2 flex items-center gap-2";
+      hint.innerHTML = `
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Petunjuk: Anda dapat memilih lebih dari satu jawaban yang benar (centang kotak pilihan).</span>
+      `;
+      container.appendChild(hint);
+
+      q.options.forEach((opt) => {
+        const isChecked = selectedList.includes(opt.key);
+        const card = document.createElement("div");
+        card.className = `option-card flex items-start gap-3.5 p-4 rounded-xl border-2 cursor-pointer select-none ${
+          isChecked
+            ? "border-islamic-600 bg-islamic-50/70 shadow-xs"
+            : "border-slate-200 bg-white hover:border-islamic-300 hover:bg-slate-50/60"
+        }`;
+
+        card.innerHTML = `
+          <div class="w-6 h-6 mt-0.5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${
+            isChecked
+              ? "bg-islamic-600 border-islamic-600 text-white"
+              : "bg-white border-slate-300"
+          }">
+            ${isChecked ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>` : ""}
+          </div>
+          <div class="flex-1">
+            <span class="inline-block font-display font-bold text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 mr-1.5">${opt.key}</span>
+            <span class="text-sm sm:text-base text-slate-800 leading-relaxed">${escapeHtml(opt.text)}</span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          let current = Array.isArray(appState.answers[q.id]) ? [...appState.answers[q.id]] : [];
+          if (current.includes(opt.key)) {
+            current = current.filter(k => k !== opt.key);
+          } else {
+            current.push(opt.key);
+            current.sort();
+          }
+          if (current.length === 0) {
+            delete appState.answers[q.id];
+          } else {
+            appState.answers[q.id] = current;
+          }
+          saveProgressToLocal();
+          renderCurrentQuestion();
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    // 3. Render Tabel Benar / Salah Majemuk
+    function renderTrueFalseTable(q, container) {
+      const currentMap = typeof appState.answers[q.id] === "object" && appState.answers[q.id] !== null
+        ? appState.answers[q.id]
+        : {};
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "overflow-x-auto rounded-xl border border-slate-200";
+
+      let rowsHtml = "";
+      q.statements.forEach((stmt, idx) => {
+        const val = currentMap[idx] || "";
+        rowsHtml += `
+          <tr class="border-t border-slate-200 hover:bg-slate-50/70 transition">
+            <td class="p-4 text-sm sm:text-base text-slate-800 leading-relaxed">
+              <span class="font-semibold text-slate-400 mr-1.5">${idx + 1}.</span>
+              ${escapeHtml(stmt.text)}
+            </td>
+            <td class="p-3 text-center align-middle w-24">
+              <button
+                type="button"
+                onclick="selectTrueFalse(${q.id}, ${idx}, 'Benar')"
+                class="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border-2 transition ${
+                  val === "Benar"
+                    ? "bg-emerald-600 border-emerald-600 text-white shadow-xs"
+                    : "bg-white border-slate-200 text-slate-600 hover:border-emerald-400"
+                }"
+              >
+                Benar
+              </button>
+            </td>
+            <td class="p-3 text-center align-middle w-24">
+              <button
+                type="button"
+                onclick="selectTrueFalse(${q.id}, ${idx}, 'Salah')"
+                class="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-bold border-2 transition ${
+                  val === "Salah"
+                    ? "bg-rose-600 border-rose-600 text-white shadow-xs"
+                    : "bg-white border-slate-200 text-slate-600 hover:border-rose-400"
+                }"
+              >
+                Salah
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      wrapper.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider">
+              <th class="p-3.5">Pernyataan</th>
+              <th class="p-3.5 text-center">Benar</th>
+              <th class="p-3.5 text-center">Salah</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+      container.appendChild(wrapper);
+    }
+
+    window.selectTrueFalse = function(questionId, stmtIndex, value) {
+      const current = typeof appState.answers[questionId] === "object" && appState.answers[questionId] !== null
+        ? { ...appState.answers[questionId] }
+        : {};
+      current[stmtIndex] = value;
+      appState.answers[questionId] = current;
+      saveProgressToLocal();
+      renderCurrentQuestion();
+    };
+
+    // =========================================================================
+    // NAVIGASI SOAL, RAGU-RAGU, DAN PANEL NOMOR
+    // =========================================================================
+    function navigateQuestion(step) {
+      const target = appState.currentIndex + step;
+      if (target >= 0 && target < appState.questions.length) {
+        appState.currentIndex = target;
+        saveProgressToLocal();
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function jumpToQuestion(index) {
+      appState.currentIndex = index;
+      saveProgressToLocal();
+      renderCurrentQuestion();
+      // Tutup drawer jika di tampilan mobile
+      const drawer = document.getElementById("navigationDrawer");
+      if (!drawer.classList.contains("hidden") && window.innerWidth < 1024) {
+        toggleMobileNav();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleDoubt() {
+      const q = appState.questions[appState.currentIndex];
+      appState.doubts[q.id] = !appState.doubts[q.id];
+      saveProgressToLocal();
+      updateDoubtButtonUI();
+      renderNavigationGrid();
+    }
+
+    function updateDoubtButtonUI() {
+      const q = appState.questions[appState.currentIndex];
+      const isDoubt = !!appState.doubts[q.id];
+      const icon = document.getElementById("doubtCheckboxIcon");
+      if (isDoubt) {
+        icon.innerHTML = `<svg class="w-3.5 h-3.5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>`;
+      } else {
+        icon.innerHTML = "";
+      }
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = appState.answers[q.id];
+      if (!ans) return false;
+      if (q.type === "pg") return typeof ans === "string" && ans.length > 0;
+      if (q.type === "pgk") return Array.isArray(ans) && ans.length > 0;
+      if (q.type === "bs") {
+        // Dianggap terjawab penuh jika seluruh pernyataan Benar/Salah telah dipilih
+        return q.statements.every((_, idx) => ans[idx] === "Benar" || ans[idx] === "Salah");
+      }
+      return false;
+    }
+
+    function renderNavigationGrid() {
+      const grid = document.getElementById("questionGrid");
+      grid.innerHTML = "";
+
+      let answeredCount = 0;
+
+      appState.questions.forEach((q, idx) => {
+        const answered = isQuestionAnswered(q);
+        const doubt = !!appState.doubts[q.id];
+        const isCurrent = idx === appState.currentIndex;
+
+        if (answered) answeredCount++;
+
+        let colorClass = "bg-slate-200 text-slate-700 hover:bg-slate-300"; // Belum dijawab
+        if (doubt) {
+          colorClass = "bg-amber-400 text-slate-900 hover:bg-amber-500"; // Ragu-ragu
+        } else if (answered) {
+          colorClass = "bg-emerald-500 text-white hover:bg-emerald-600"; // Terjawab
+        }
+
+        const ringClass = isCurrent ? "ring-2 ring-offset-2 ring-slate-900 scale-105" : "";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.className = `h-10 rounded-xl font-display font-bold text-xs transition flex items-center justify-center ${colorClass} ${ringClass}`;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("progressSummaryText").textContent = `${answeredCount} dari ${appState.questions.length}`;
+      document.getElementById("mobileAnsweredDot").textContent = `${answeredCount}/${appState.questions.length}`;
+    }
+
+    function toggleMobileNav() {
+      const drawer = document.getElementById("navigationDrawer");
+      drawer.classList.toggle("hidden");
+    }
+
+    function setFontSize(size) {
+      appState.fontSize = size;
+      applyFontSizeClass();
+    }
+
+    function applyFontSizeClass() {
+      const qText = document.getElementById("questionText");
+      const stimBody = document.getElementById("stimulusBody");
+      qText.classList.remove("text-sm", "text-base", "text-lg", "text-xl");
+      stimBody.classList.remove("text-xs", "text-sm", "text-base", "text-lg");
+
+      if (appState.fontSize === "sm") {
+        qText.classList.add("text-base");
+        stimBody.classList.add("text-sm");
+      } else if (appState.fontSize === "lg") {
+        qText.classList.add("text-xl");
+        stimBody.classList.add("text-lg");
+      } else {
+        qText.classList.add("text-lg");
+        stimBody.classList.add("text-base");
+      }
+    }
+
+    // =========================================================================
+    // PENILAIAN OTOMATIS & PENGIRIMAN JAWABAN KE GOOGLE APPS SCRIPT (POST)
+    // =========================================================================
+    function calculateObjectiveScore() {
+      let totalPoints = 0;
+      const maxPoints = QUESTION_BANK.length; // Setiap soal berbobot 1 poin (total 25 poin -> skala 100)
+      const detailPerQuestion = [];
+
+      // Urutkan berdasarkan nomor asli soal (1 s.d. 25) agar rapi di Spreadsheet guru
+      const orderedQuestions = [...QUESTION_BANK].sort((a, b) => a.id - b.id);
+
+      orderedQuestions.forEach((q) => {
+        const userAns = appState.answers[q.id];
+        let earned = 0;
+
+        if (q.type === "pg") {
+          if (userAns === q.answer) earned = 1;
+        } else if (q.type === "pgk") {
+          // Penilaian proporsional untuk Pilihan Ganda Kompleks
+          if (Array.isArray(userAns) && userAns.length > 0) {
+            const correctSet = new Set(q.answer);
+            let correctChosen = 0;
+            let wrongChosen = 0;
+            userAns.forEach((k) => {
+              if (correctSet.has(k)) correctChosen++;
+              else wrongChosen++;
+            });
+            // Jika menjawab persis sama = 1, jika sebagian benar tanpa salah = proporsional
+            if (wrongChosen === 0 && correctChosen === correctSet.size) {
+              earned = 1;
+            } else {
+              earned = Math.max(0, (correctChosen - wrongChosen) / correctSet.size);
+            }
+          }
+        } else if (q.type === "bs") {
+          // Penilaian proporsional per pernyataan Benar/Salah (masing-masing 1/3 dari 1 poin)
+          if (userAns && typeof userAns === "object") {
+            let correctStmts = 0;
+            q.statements.forEach((stmt, idx) => {
+              if (userAns[idx] === stmt.answer) correctStmts++;
+            });
+            earned = correctStmts / q.statements.length;
+          }
+        }
+
+        totalPoints += earned;
+        detailPerQuestion.push({
+          no: q.id,
+          tipe: q.type.toUpperCase(),
+          jawabanSiswa: userAns ?? null,
+          kunci: q.type === "bs" ? q.statements.map(s => s.answer) : q.answer,
+          poin: Number(earned.toFixed(2))
+        });
+      });
+
+      const finalScore100 = Number(((totalPoints / maxPoints) * 100).toFixed(2));
+      return {
+        skorObjektif: finalScore100,
+        detailJawaban: detailPerQuestion
+      };
+    }
+
+    function confirmSubmitExam() {
+      const unansweredCount = appState.questions.filter(q => !isQuestionAnswered(q)).length;
+      const doubtCount = Object.values(appState.doubts).filter(Boolean).length;
+
+      let warningHtml = `<div class="mt-3 p-3 rounded-xl bg-slate-100 text-xs text-slate-700 space-y-1">`;
+      warningHtml += `<p>• Soal Terjawab: <strong>${appState.questions.length - unansweredCount} dari ${appState.questions.length}</strong></p>`;
+      if (unansweredCount > 0) {
+        warningHtml += `<p class="text-rose-600">• Masih ada <strong>${unansweredCount} soal</strong> yang belum dijawab.</p>`;
+      }
+      if (doubtCount > 0) {
+        warningHtml += `<p class="text-amber-700">• Masih ada <strong>${doubtCount} soal</strong> ditandai ragu-ragu.</p>`;
+      }
+      warningHtml += `</div>`;
+
+      showModal({
+        type: "confirm",
+        title: "Kumpulkan Jawaban Ujian?",
+        message: "Setelah dikumpulkan, Anda tidak dapat mengubah jawaban atau mengerjakan ulang ujian ini.",
+        extraHtml: warningHtml,
+        confirmText: "Ya, Kumpulkan Sekarang",
+        cancelText: "Periksa Kembali",
+        onConfirm: () => submitExamToServer(false)
+      });
+    }
+
+    async function submitExamToServer(isAutoSubmit = false) {
+      appState.isExamActive = false;
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+
+      const endTime = new Date();
+      const elapsedSeconds = Math.max(1, (EXAM_CONFIG.durationMinutes * 60) - appState.remainingSeconds);
+      const durationText = formatDurationHuman(elapsedSeconds);
+      const timestampLocal = endTime.toLocaleString("id-ID", {
+        dateStyle: "full",
+        timeStyle: "medium"
+      });
+
+      const { skorObjektif, detailJawaban } = calculateObjectiveScore();
+
+      const payload = {
+        timestamp: endTime.toISOString(),
+        waktuSelesai: timestampLocal,
+        sekolah: EXAM_CONFIG.schoolName,
+        asesmen: EXAM_CONFIG.examTitle,
+        kelasFase: EXAM_CONFIG.classPhase,
+        namaSiswa: appState.currentUser,
+        mataPelajaran: appState.currentSubject,
+        skorObjektif: skorObjektif,
+        detailJawabanJSON: JSON.stringify(detailJawaban),
+        jumlahPindahTab: appState.tabViolations,
+        durasiPengerjaan: durationText,
+        keteranganSubmit: isAutoSubmit ? "Otomatis (Waktu Habis)" : "Manual oleh Peserta"
+      };
+
+      showLoading("Mengirim Jawaban Ujian", "Mohon tunggu, sedang menyimpan jawaban Anda ke server sekolah...");
+
+      try {
+        if (GAS_URL && !GAS_URL.includes("MASUKKAN_URL_WEB_APP_GAS")) {
+          // Menggunakan Content-Type text/plain agar bebas kendala preflight CORS di Google Apps Script
+          await fetch(GAS_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          // Simulasi jeda jaringan saat mode preview lokal
+          await new Promise(resolve => setTimeout(resolve, 900));
+        }
+
+        // Tandai siswa telah mengumpulkan ujian & bersihkan draft sementara
+        localStorage.setItem(getSubmissionLockKey(appState.currentUser, appState.currentSubject), "SUBMITTED");
+        localStorage.removeItem(getSessionStorageKey(appState.currentUser, appState.currentSubject));
+        appState.submittedRecords.push({ nama: appState.currentUser, mapel: appState.currentSubject });
+
+        hideLoading();
+        showSubmissionReceipt(timestampLocal, durationText);
+      } catch (err) {
+        console.error("Error saat mengirim ke GAS:", err);
+        hideLoading();
+        // Tetap kunci sesi lokal & tampilkan bukti, sekaligus beri opsi kirim ulang jika jaringan bermasalah
+        showModal({
+          type: "danger",
+          title: "Gangguan Koneksi Jaringan",
+          message: "Gagal menghubungi server sekolah saat mengirim jawaban. Pastikan koneksi internet Anda stabil lalu coba kirim kembali.",
+          confirmText: "Kirim Ulang Sekarang",
+          hideCancel: true,
+          onConfirm: () => submitExamToServer(isAutoSubmit)
+        });
+      }
+    }
+
+    function showSubmissionReceipt(timestampText, durationText) {
+      document.getElementById("receiptStudentName").textContent = appState.currentUser;
+      document.getElementById("receiptSubject").textContent = appState.currentSubject;
+      document.getElementById("receiptTimestamp").textContent = timestampText;
+      document.getElementById("receiptDuration").textContent = durationText;
+
+      document.getElementById("examView").classList.add("hidden");
+      document.getElementById("examView").classList.remove("flex");
+      document.getElementById("receiptView").classList.remove("hidden");
+      document.getElementById("receiptView").classList.add("flex");
+    }
+
+    function returnToLogin() {
+      document.getElementById("receiptView").classList.add("hidden");
+      document.getElementById("receiptView").classList.remove("flex");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("studentSelect").value = "";
+      document.getElementById("studentSearchInput").value = "";
+      renderStudentDropdown(appState.students);
+    }
+
+    // =========================================================================
+    // UTILITAS UI (LOADING OVERLAY, CUSTOM MODAL, FORMATTER)
+    // =========================================================================
+    function showLoading(title, subtitle) {
+      document.getElementById("loadingTitle").textContent = title;
+      document.getElementById("loadingSubtitle").textContent = subtitle;
+      const overlay = document.getElementById("loadingOverlay");
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+    }
+
+    function hideLoading() {
+      const overlay = document.getElementById("loadingOverlay");
+      overlay.classList.add("hidden");
+      overlay.classList.remove("flex");
+    }
+
+    function showModal({ type = "confirm", title, message, extraHtml = "", confirmText = "Ya", cancelText = "Batal", hideCancel = false, onConfirm = null }) {
+      const modal = document.getElementById("customModal");
+      const iconBox = document.getElementById("modalIconContainer");
+      const titleEl = document.getElementById("modalTitle");
+      const msgEl = document.getElementById("modalMessage");
+      const extraEl = document.getElementById("modalExtraContent");
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+      const cancelBtn = document.getElementById("modalCancelBtn");
+
+      titleEl.textContent = title;
+      msgEl.innerHTML = message;
+
+      if (extraHtml) {
+        extraEl.innerHTML = extraHtml;
+        extraEl.classList.remove("hidden");
+      } else {
+        extraEl.innerHTML = "";
+        extraEl.classList.add("hidden");
+      }
+
+      if (type === "danger") {
+        iconBox.className = "w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-rose-100 text-rose-600";
+        iconBox.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+        confirmBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition";
+      } else if (type === "warning") {
+        iconBox.className = "w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-amber-100 text-amber-600";
+        iconBox.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`;
+        confirmBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-amber-600 hover:bg-amber-700 shadow-sm transition";
+      } else {
+        iconBox.className = "w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-islamic-100 text-islamic-700";
+        iconBox.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+        confirmBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-islamic-600 hover:bg-islamic-700 shadow-sm transition";
+      }
+
+      confirmBtn.textContent = confirmText;
+      cancelBtn.textContent = cancelText;
+      cancelBtn.style.display = hideCancel ? "none" : "inline-block";
+
+      const closeModal = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      };
+
+      cancelBtn.onclick = closeModal;
+      confirmBtn.onclick = () => {
+        closeModal();
+        if (typeof onConfirm === "function") onConfirm();
+      };
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function formatDurationHuman(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${mins} menit ${secs} detik`;
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== "string") return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
+```
